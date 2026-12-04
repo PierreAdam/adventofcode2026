@@ -1,6 +1,8 @@
 from pathlib import Path
 from time import perf_counter
 
+startTime: float = perf_counter()
+
 grid: list[str] = (Path(__file__).parent / "input.txt").read_text().splitlines()
 
 height: int = len(grid)
@@ -47,8 +49,6 @@ def searchSquareAllRotations(startY: int, startX: int) -> int:
                 count += 1
     return count
 
-
-startTime: float = perf_counter()
 
 squareCount: int = 0
 rotatedSquareCount: int = 0
